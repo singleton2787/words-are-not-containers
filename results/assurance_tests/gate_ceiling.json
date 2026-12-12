@@ -1,0 +1,23 @@
+{
+  "Qwen2-7B": {
+    "oracle_auc": 0.896,
+    "sensitivity_at_fpr_le_0.10": 0.711,
+    "fpr": 0.089,
+    "objects_with_both_outcomes": 14,
+    "n_objects": 20
+  },
+  "Mistral-7B": {
+    "oracle_auc": 0.842,
+    "sensitivity_at_fpr_le_0.10": 0.487,
+    "fpr": 0.09,
+    "objects_with_both_outcomes": 15,
+    "n_objects": 20
+  },
+  "Gemma-7B": {
+    "oracle_auc": 0.867,
+    "sensitivity_at_fpr_le_0.10": 0.6,
+    "fpr": 0.087,
+    "objects_with_both_outcomes": 15,
+    "n_objects": 20
+  }
+}

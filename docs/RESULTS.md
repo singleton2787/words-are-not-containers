@@ -196,3 +196,19 @@ Meaning as trajectory curvature, torsion as a double-entendre index, utterance-l
 ## 18. Reverse-inference reconstruction (Jason's design), partial
 
 Designed and partly run in June 2026. Qwen can guess a plausible source question from an answer alone, but its guesses run generic and templated, which limits it as an instrument for fine-grained ablation.
+
+## 19. Representation, relational integrity, assurance (December 2026)
+
+These tests separate three things that are easy to conflate: whether the geometry carries semantic structure (representation), whether the relation contributes structure of its own (relational integrity), and whether a geometric signal flags relational failures at a usable operating point (operational assurance). Scripts and outputs are in `scripts/rmg_*.py` and `results/assurance_tests/`; each runs in seconds on CPU from files already in this repo.
+
+**Predicate transfer across models** (`rmg_predicate_transfer.py`). Each model's eight residual fingerprints are centered on their mean over predicates, normalized, and matched across models against the exact null of all 8! pairings. Matched predicates are more similar in every pair: mean cosine +0.35 vs −0.05 (Qwen–Mistral), +0.28 vs −0.05 (Qwen–Gemma), +0.62 vs −0.09 (Mistral–Gemma); exact p = 0.014, 0.028, 2.5×10⁻⁵. From the other two models, 6 of 8 predicates are named correctly for Mistral and Gemma, 2 of 8 for Qwen. *Hate* is the most stable (cosine 0.83–0.92). Without centering the same test gives p = 0.0005, 0.015, 0.0004 but weaker identification, because a pattern shared by all predicates dominates. This is the clearest evidence that the relation contributes structure of its own; it is about geometry, not behavior.
+
+**Class vs. margin** (`rmg_class_vs_margin.py`). The object's class predicts relation preservation about as well as the geometry margin (in-sample AUC 0.78 / 0.70 / 0.76 vs margin 0.78 / 0.70 / 0.67 for Qwen / Mistral / Gemma). Hedonic objects are 88–92% correct, moral 36–52%. With whole objects held out, class alone gives AUC 0.72 / 0.61 / 0.69 and class + margin 0.71 / 0.61 / 0.67. Within classes the margin is inconsistent, though five objects per class leave little power.
+
+**Gate pilot** (`rmg_gate_pilot.py`). Each signal used as a gate, threshold calibrated on held-out objects for ≤10% false alarms. The margin flags 20% / 10% / 0% of failures (false-alarm rates 0.12–0.15, because it has only 20 distinct values); object class flags 40% / 3% / 33%; class + margin does no better than class. Counting ambiguous continuations as failures does not change the conclusion.
+
+**Gate ceiling** (`rmg_gate_ceiling.py`). Each prompt was sampled 12 times and 14–15 of 20 objects produced both outcomes, so no pre-generation signal can separate a prompt's good samples from its bad ones. Scoring each generation by its prompt's observed failure rate (an optimistic, in-sample bound) reaches 71% / 49% / 60% sensitivity at 10% false alarms.
+
+**Reading.** The class-centroid margin measures semantic neighborhood, not relational integrity, and as a gate it does no better than object class. A pre-generation signal estimates a prompt's risk; catching individual bad outputs needs a post-generation check. The candidate next signal is a directional relational contrast (see ROADMAP).
+
+> These results use keyword-scored labels. The stratified blind annotation (180 items, 20 correct / 20 wrong / 20 ambiguous per model by keyword label) tests whether the class effect is real or a keyword-scoring artifact.

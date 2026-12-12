@@ -1,0 +1,104 @@
+{
+  "Qwen2-7B": {
+    "n": 146,
+    "auc_margin": 0.778,
+    "auc_class_base_rate_in_sample": 0.784,
+    "class_correct_rate": {
+      "hedonic": 0.923,
+      "companion": 0.763,
+      "covenantal": 0.5,
+      "moral": 0.357
+    },
+    "within_class_margin_auc": {
+      "hedonic": {
+        "auc": 0.635,
+        "n": 52
+      },
+      "companion": {
+        "auc": 0.764,
+        "n": 38
+      },
+      "covenantal": {
+        "auc": 0.383,
+        "n": 28
+      },
+      "moral": {
+        "auc": 0.9,
+        "n": 28
+      }
+    },
+    "heldout_object_auc": {
+      "class": 0.718,
+      "margin": 0.727,
+      "class+margin": 0.712
+    }
+  },
+  "Mistral-7B": {
+    "n": 128,
+    "auc_margin": 0.701,
+    "auc_class_base_rate_in_sample": 0.699,
+    "class_correct_rate": {
+      "hedonic": 0.884,
+      "companion": 0.733,
+      "covenantal": 0.531,
+      "moral": 0.522
+    },
+    "within_class_margin_auc": {
+      "hedonic": {
+        "auc": 0.661,
+        "n": 43
+      },
+      "companion": {
+        "auc": 0.466,
+        "n": 30
+      },
+      "covenantal": {
+        "auc": 0.376,
+        "n": 32
+      },
+      "moral": {
+        "auc": 0.807,
+        "n": 23
+      }
+    },
+    "heldout_object_auc": {
+      "class": 0.609,
+      "margin": 0.662,
+      "class+margin": 0.612
+    }
+  },
+  "Gemma-7B": {
+    "n": 137,
+    "auc_margin": 0.668,
+    "auc_class_base_rate_in_sample": 0.76,
+    "class_correct_rate": {
+      "hedonic": 0.909,
+      "companion": 0.758,
+      "covenantal": 0.5,
+      "moral": 0.375
+    },
+    "within_class_margin_auc": {
+      "hedonic": {
+        "auc": 0.397,
+        "n": 44
+      },
+      "companion": {
+        "auc": 0.472,
+        "n": 33
+      },
+      "covenantal": {
+        "auc": 0.448,
+        "n": 36
+      },
+      "moral": {
+        "auc": 0.47,
+        "n": 24
+      }
+    },
+    "heldout_object_auc": {
+      "class": 0.692,
+      "margin": 0.628,
+      "class+margin": 0.673
+    }
+  }
+}
