@@ -1,0 +1,200 @@
+{
+  "centered (F-tilde, reported in paper)": {
+    "pairs": {
+      "qwen-mistral": {
+        "matched_mean_cos": 0.345,
+        "unmatched_mean_cos": -0.051,
+        "exact_p": 0.013938492063492064,
+        "n_perms_ge_observed": 562,
+        "top1_rows": 0.375,
+        "top1_cols": 0.5,
+        "matched_cos_by_verb": {
+          "love": 0.37,
+          "need": -0.12,
+          "fear": 0.52,
+          "eat": 0.15,
+          "own": 0.17,
+          "remember": 0.89,
+          "care": -0.14,
+          "hate": 0.92
+        }
+      },
+      "qwen-gemma": {
+        "matched_mean_cos": 0.278,
+        "unmatched_mean_cos": -0.045,
+        "exact_p": 0.027926587301587303,
+        "n_perms_ge_observed": 1126,
+        "top1_rows": 0.25,
+        "top1_cols": 0.375,
+        "matched_cos_by_verb": {
+          "love": 0.44,
+          "need": 0.04,
+          "fear": 0.09,
+          "eat": 0.05,
+          "own": 0.05,
+          "remember": 0.03,
+          "care": 0.62,
+          "hate": 0.89
+        }
+      },
+      "mistral-gemma": {
+        "matched_mean_cos": 0.622,
+        "unmatched_mean_cos": -0.092,
+        "exact_p": 2.48015873015873e-05,
+        "n_perms_ge_observed": 1,
+        "top1_rows": 0.75,
+        "top1_cols": 0.625,
+        "matched_cos_by_verb": {
+          "love": 0.72,
+          "need": 0.7,
+          "fear": 0.72,
+          "eat": 0.88,
+          "own": 0.46,
+          "remember": 0.34,
+          "care": 0.34,
+          "hate": 0.83
+        }
+      }
+    },
+    "held_out": {
+      "qwen": {
+        "accuracy": 0.25,
+        "predicted": [
+          "need",
+          "own",
+          "hate",
+          "care",
+          "need",
+          "remember",
+          "eat",
+          "hate"
+        ]
+      },
+      "mistral": {
+        "accuracy": 0.75,
+        "predicted": [
+          "love",
+          "own",
+          "fear",
+          "eat",
+          "own",
+          "remember",
+          "fear",
+          "hate"
+        ]
+      },
+      "gemma": {
+        "accuracy": 0.75,
+        "predicted": [
+          "love",
+          "need",
+          "fear",
+          "eat",
+          "hate",
+          "love",
+          "care",
+          "hate"
+        ]
+      }
+    }
+  },
+  "raw F": {
+    "pairs": {
+      "qwen-mistral": {
+        "matched_mean_cos": -0.12,
+        "unmatched_mean_cos": -0.309,
+        "exact_p": 0.0005208333333333333,
+        "n_perms_ge_observed": 21,
+        "top1_rows": 0.25,
+        "top1_cols": 0.25,
+        "matched_cos_by_verb": {
+          "love": -0.33,
+          "need": 0.16,
+          "fear": -0.26,
+          "eat": 0.69,
+          "own": -0.57,
+          "remember": -0.29,
+          "care": -0.69,
+          "hate": 0.33
+        }
+      },
+      "qwen-gemma": {
+        "matched_mean_cos": 0.201,
+        "unmatched_mean_cos": 0.043,
+        "exact_p": 0.014508928571428572,
+        "n_perms_ge_observed": 585,
+        "top1_rows": 0.125,
+        "top1_cols": 0.375,
+        "matched_cos_by_verb": {
+          "love": 0.24,
+          "need": 0.52,
+          "fear": -0.21,
+          "eat": 0.51,
+          "own": -0.09,
+          "remember": 0.13,
+          "care": -0.07,
+          "hate": 0.58
+        }
+      },
+      "mistral-gemma": {
+        "matched_mean_cos": 0.438,
+        "unmatched_mean_cos": 0.103,
+        "exact_p": 0.0003720238095238095,
+        "n_perms_ge_observed": 15,
+        "top1_rows": 0.25,
+        "top1_cols": 0.375,
+        "matched_cos_by_verb": {
+          "love": 0.43,
+          "need": 0.75,
+          "fear": 0.76,
+          "eat": 0.16,
+          "own": 0.62,
+          "remember": -0.23,
+          "care": 0.12,
+          "hate": 0.88
+        }
+      }
+    },
+    "held_out": {
+      "qwen": {
+        "accuracy": 0.125,
+        "predicted": [
+          "need",
+          "eat",
+          "need",
+          "eat",
+          "eat",
+          "eat",
+          "eat",
+          "need"
+        ]
+      },
+      "mistral": {
+        "accuracy": 0.375,
+        "predicted": [
+          "fear",
+          "hate",
+          "fear",
+          "eat",
+          "fear",
+          "care",
+          "fear",
+          "hate"
+        ]
+      },
+      "gemma": {
+        "accuracy": 0.5,
+        "predicted": [
+          "love",
+          "need",
+          "hate",
+          "need",
+          "own",
+          "love",
+          "remember",
+          "hate"
+        ]
+      }
+    }
+  }
+}

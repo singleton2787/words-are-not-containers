@@ -53,6 +53,8 @@ annotation/*_KEY.jsonl
 
 # Keep the blind annotation key out of the repo (breaks blinding)
 annotation/annotation_key_private.csv
+annotation/*PRIVATE*
+*PRIVATE*.csv
 annotation/*.zip
 # Local AI Flight Recorder state (machine paths)
 .aiflight/

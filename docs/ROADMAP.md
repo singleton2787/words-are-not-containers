@@ -1,10 +1,13 @@
 # Roadmap and known issues
 
-Status as of November 2026. Open items are listed honestly so anyone replicating this work knows where the soft spots are.
+Status as of December 2026. Open items are listed honestly so anyone replicating this work knows where the soft spots are.
 
 ## Next
 
-- [ ] **Blind human annotation.** The kit is ready and needs no GPU: `python3 run_suite.py --component annotation` exports 150 balanced items (50 per model, no shared text). Report Krippendorff's alpha and Cohen's kappa. Until this is done, the behavioral AUCs rest on a keyword classifier.
+- [ ] **Blind human annotation (in progress, December 2026).** A stratified sample of 180 continuations (20 per keyword label per model, all 20 objects per model) is out with four reviewers on a one-click 0/1/2 scoring page. It answers three questions: does the margin predict human-rated correctness, is the class effect real or a keyword-scoring artifact, and what are the "ambiguous" continuations. The sampler and weighted analysis go into `annotation/` once the sheets are back, so the stratification can't unblind reviewers early. The original 150-item kit (`run_suite.py --component annotation`) remains available.
+- [ ] **Directional relational contrast.** Measure Δh = h(s_expected) − h(s_counterfactual), averaged over many controlled pairs, separately for role reversal ("John trusts Mary" vs "Mary trusts John"), polarity and predicate substitution, read out at a fixed suffix so prompts end on the same tokens. Controls: meaning-preserving rewrites ("Mary is trusted by John") and meaning-reversing ones without a negation word ("John distrusts Mary"). It must beat a lexical baseline, object class, prompt NLL and a linear probe on held-out names, predicates and templates, then improve the gate against the ceiling in RESULTS §19. A hypothesis, not a result. Runs on Qwen2-0.5B/1.5B on CPU.
+- [ ] **NLL and linear-probe baselines for the margin.** Needed before the margin can be credited with information a probe wouldn't recover.
+- [ ] **Held-out OrdVec test:** *love*, *see* and *bought* on the same objects, K and layer fixed in advance, possessive balanced.
 - [ ] **Fix the layer-role generation score.** `geo_margin()` in `scripts/hsg_ordvec_layer_role_test_2.py` measures the gap between the two nearest class centroids without checking which class is expected. It needs to be similarity to the expected centroid minus the best wrong one. After the fix, rerun with several generations per probe; two recovered runs show the 12-sample score swings by 0.25 per layer from sampling alone (`results/provenance/`). The Q_full and Q_ordvec columns aren't affected.
 - [ ] **Exp B (predicate-licensed fields) on Mistral and Gemma.** Qwen only so far.
 - [ ] **Layer sweep on Mistral and Gemma.** Does the mid-network peak seen in Qwen generalize?
